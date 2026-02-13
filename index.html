@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>14febreury</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С 14 февраля! ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            font-family: 'Arial', 'Helvetica', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(255, 80, 120, 0.4);
+            text-align: center;
+            z-index: 10;
+            max-width: 600px;
+            margin: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        h1 {
+            color: #ff4d6d;
+            font-size: 3.5em;
+            margin: 0 0 20px 0;
+            text-shadow: 3px 3px 10px rgba(255, 77, 109, 0.3);
+            letter-spacing: 2px;
+        }
+        
+        .message {
+            color: #333;
+            font-size: 1.5em;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        
+        .heart {
+            color: #ff4d6d;
+            font-size: 4em;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            display: inline-block;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.3); }
+            35% { transform: scale(1); }
+            45% { transform: scale(1.2); }
+            55% { transform: scale(1); }
+        }
+        
+        .floating-heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            user-select: none;
+            pointer-events: none;
+            opacity: 0.8;
+            animation: floatUp 4s linear forwards;
+            z-index: 1;
+        }
+        
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: white;
+            box-shadow: 0 0 15px #ffd700;
+            animation: sparkle 2s ease-in-out infinite;
+            z-index: 2;
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        
+        .footer {
+            margin-top: 30px;
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: #ff4d6d;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 77, 109, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .button:hover {
+            transform: scale(1.05);
+            background: #ff3355;
+            box-shadow: 0 8px 25px rgba(255, 77, 109, 0.5);
+        }
+        
+        .button:active {
+            transform: scale(0.95);
+        }
+        
+        .button.fireworks-active {
+            animation: buttonPulse 1s ease infinite;
+        }
+        
+        @keyframes buttonPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        @media (max-width: 600px) {
+            h1 { font-size: 2.5em; }
+            .message { font-size: 1.2em; }
+            .card { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Основная открытка -->
+    <div class="card">
+        <div class="heart">❤️</div>
+        <h1>С 14 февраля!</h1>
+        <div class="message">
+            Пусть этот день будет наполнен<br>
+            теплом, радостью и бесконечным счастьем!<br>
+            Ты заслуживаешь всего самого прекрасного ✨
+        </div>
+        <div style="font-size: 2em; margin: 20px 0;">
+            💝 💖 💘
+        </div>
+        <button class="button" onclick="startFireworks()">
+            Запустить фейерверк сердечек ✨
+        </button>
+        <div class="footer">
+            С любовью и нежностью ❤️
+        </div>
+    </div>
+
+    <script>
+        let fireworksInterval = null;
+        let fireworksTimeout = null;
+        const button = document.querySelector('.button');
+        
+        // Функция для создания летающего сердечка
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            
+            // Разные вариации сердечек
+            const hearts = ['❤️', '💖', '💝', '💕', '💗', '💓', '💘', '💞'];
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            
+            // Случайное положение и размер
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 40 + 15) + 'px';
+            
+            // Разная скорость и вращение
+            const duration = Math.random() * 3 + 3; // 3-6 секунд
+            heart.style.animationDuration = duration + 's';
+            
+            // Начальная позиция (иногда сверху, иногда снизу)
+            if (Math.random() > 0.5) {
+                heart.style.transform = 'translateY(0)';
+            }
+            
+            heart.style.opacity = Math.random() * 0.7 + 0.3;
+            document.body.appendChild(heart);
+            
+            // Удаляем через время
+            setTimeout(() => {
+                if (heart.parentNode) {
+                    heart.remove();
+                }
+            }, duration * 1000);
+        }
+        
+        // Функция для создания искорок
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * 100 + 'vw';
+            sparkle.style.top = Math.random() * 100 + 'vh';
+            sparkle.style.animationDelay = Math.random() * 3 + 's';
+            sparkle.style.background = ['#ffd700', '#ff69b4', '#ff1493'][Math.floor(Math.random() * 3)];
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => {
+                if (sparkle.parentNode) {
+                    sparkle.remove();
+                }
+            }, 5000);
+        }
+        
+        // Функция для запуска фейерверка
+        function startFireworks() {
+            // Если уже идет фейерверк, не запускаем новый
+            if (fireworksInterval) {
+                return;
+            }
+            
+            // Анимация кнопки
+            button.classList.add('fireworks-active');
+            button.textContent = '❤️ Фейерверк запущен! ❤️';
+            
+            // Создаем много сердечек в течение 4-7 секунд
+            const duration = Math.random() * 3000 + 4000; // 4-7 секунд
+            const startTime = Date.now();
+            
+            // Функция для создания волны сердечек
+            function createWave() {
+                // Создаем от 5 до 15 сердечек за раз
+                const count = Math.floor(Math.random() * 10) + 5;
+                for (let i = 0; i < count; i++) {
+                    setTimeout(() => {
+                        createFloatingHeart();
+                    }, i * 50); // Немного растягиваем во времени
+                }
+            }
+            
+            // Запускаем волны каждые 200-400 мс
+            fireworksInterval = setInterval(() => {
+                createWave();
+                
+                // Добавляем несколько искорок для эффекта
+                for (let i = 0; i < 3; i++) {
+                    setTimeout(() => {
+                        createSparkle();
+                    }, Math.random() * 200);
+                }
+            }, 250);
+            
+            // Останавливаем фейерверк через random время
+            fireworksTimeout = setTimeout(() => {
+                clearInterval(fireworksInterval);
+                fireworksInterval = null;
+                button.classList.remove('fireworks-active');
+                button.textContent = 'Запустить фейерверк сердечек ✨';
+                
+                // Финальный аккорд - последняя большая волна
+                for (let i = 0; i < 20; i++) {
+                    setTimeout(() => {
+                        createFloatingHeart();
+                    }, i * 30);
+                }
+            }, duration);
+        }
+        
+        // Фоновые анимации (работают постоянно)
+        setInterval(createSparkle, 400);  // Искорки каждые 0.4 секунды
+        setInterval(createFloatingHeart, 800);  // Фоновые сердечки каждые 0.8 секунды
+        
+        // Создаем начальные сердечки при загрузке
+        for (let i = 0; i < 10; i++) {
+            setTimeout(() => {
+                createFloatingHeart();
+            }, i * 300);
+        }
+    </script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
